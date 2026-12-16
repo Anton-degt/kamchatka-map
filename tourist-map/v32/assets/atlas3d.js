@@ -816,7 +816,7 @@ function nearCandidates(target,radius=18){
  const [u,v]=uv(target.x,target.z),cx=clamp(Math.floor(u*meta.nx),0,meta.nx-1),cy=clamp(Math.floor(v*meta.ny),0,meta.ny-1);
  const list=[],hx=meta.width/meta.nx/2,hz=meta.height/meta.ny/2;
  for(let j=Math.max(0,cy-2);j<=Math.min(meta.ny-1,cy+2);j++)for(let i=Math.max(0,cx-2);i<=Math.min(meta.nx-1,cx+2);i++){
-  const k=i+'-'+j;if(!meta.cells[k]||(i>=6&&i<=9&&k!=='6-0'))continue;
+  const k=i+'-'+j;if(!meta.cells[k])continue;
   const [x,z]=world((i+.5)/meta.nx,(j+.5)/meta.ny),dx=Math.max(0,Math.abs(x-target.x)-hx),dz=Math.max(0,Math.abs(z-target.z)-hz);
   const gap=Math.hypot(dx,dz),d=Math.hypot(x-target.x,z-target.z);
   list.push({k,d,gap});
