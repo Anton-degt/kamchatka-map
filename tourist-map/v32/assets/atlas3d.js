@@ -586,11 +586,15 @@ function refreshRoute(){
  if(publishedRoute){updateAddress();fillRouteForm()}
  trigger.setAttribute('aria-disabled',String(!routeIds.length));syncRouteCard();syncTrip();
 }
-function renderFilters(){const el=$('filters');el.replaceChildren();for(const name of filterNames){const b=makeEl('button','vt-filter'+(activeFilter===name?' is-active':''),name);b.type='button';b.setAttribute('aria-pressed',String(activeFilter===name));b.onclick=()=>{activeFilter=name;searchText='';$('locationSearch').value='';$('searchClear').hidden=true;renderFilters();renderCards()};el.append(b)}}
+function renderFilters(){const el=$('filters');el.replaceChildren();for(const name of filterNames){const b=makeEl('button','vt-filter'+(activeFilter===name?' is-active':''),name);b.type='button';b.setAttribute('aria-pressed',String(activeFilter===name));b.onclick=()=>{if(!$('routePanel').hidden)panel(false);activeFilter=activeFilter===name?'Все':name;searchText='';$('locationSearch').value='';$('searchClear').hidden=true;renderFilters();renderCards()};el.append(b)}}
 function renderCards(){
-  const container=$('points');container.querySelector('.vt-empty-results')?.remove();chips.clear();const filtered=order.filter(id=>pointById(id)&&inFilter(cById(id)));allowedPoints=new Set(filtered);if(activeFilter==='Готовые маршруты'&&!searchText||showPreset()&&searchText&&!filtered.length)for(const id of tourOrder)allowedPoints.add(id);
+  const container=$('points');container.querySelector('.vt-empty-results')?.remove();chips.clear();const filtered=order.filter(id=>pointById(id)&&inFilter(cById(id)));allowedPoints=new Set(filtered);if(activeFilter==='Готовые маршруты'&&!searchText||showPreset()&&searchText&&!filtered.length)for(const id of order)allowedPoints.add(id);
  const b=$('presetRoute');b.hidden=!showPreset();
- const apply=()=>{const complete=tourOrder.every(id=>routeIds.includes(id));routeIds=complete?routeIds.filter(id=>!tourOrder.includes(id)):[...new Set([...routeIds,...tourOrder])];refreshRoute();if(!complete){panel(true);$('atlas').scrollIntoView({block:'center',behavior:'smooth'})}invalidate(true)};
+ const apply=()=>{const complete=tourOrder.every(id=>routeIds.includes(id));routeIds=complete?routeIds.filter(id=>!tourOrder.includes(id)):[...new Set([...routeIds,...tourOrder])];if(!$('routePanel').hidden)panel(false);
+ if(activeFilter==='Готовые маршруты'||searchText){
+  searchText='';activeFilter='Все';$('locationSearch').value='';$('searchClear').hidden=true;renderFilters();renderCards();
+ }else refreshRoute();
+ invalidate(true)};
  b.onclick=e=>{if(!e.target.closest('a'))apply()};b.onkeydown=e=>{if(!e.target.closest('a,button')&&['Enter',' '].includes(e.key)){e.preventDefault();apply()}};
  for(const el of container.querySelectorAll('[data-card-id]')){
   const id=el.dataset.cardId;el.hidden=!filtered.includes(id);if(el.hidden)continue;
@@ -601,7 +605,7 @@ function renderCards(){
   chips.set(id,el)
  }
   if(!filtered.length&&!showPreset())container.append(makeEl('p','vt-empty-results','По этому запросу ничего не найдено. Попробуйте другое название.'));
- $('resultCount').textContent=(filtered.length?placeCount(filtered.length):'')+(showPreset()?(filtered.length?' · ':'')+'1 готовый маршрут':filtered.length?'':'Нет совпадений');container.scrollLeft=0;refreshRoute();if(selected&&!allowedPoints.has(selected)&&!routeIds.includes(selected))closeCard();invalidate(true);requestAnimationFrame(updateCardArrows);
+ $('resultCount').textContent=(filtered.length?placeCount(filtered.length):'')+(showPreset()?(filtered.length?' · ':'')+'1 готовый маршрут':filtered.length?'':'Нет совпадений');container.scrollLeft=0;refreshRoute();if(selected&&!allowedPoints.has(selected))closeCard();invalidate(true);requestAnimationFrame(updateCardArrows);
 }
 function updateCardArrows(){const el=$('points');$('cardsPrev').disabled=el.scrollLeft<2;$('cardsNext').disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-3;}
 // Separate stable photo annotations: no clusters, no camera-dependent show/hide.
@@ -672,8 +676,9 @@ function buildMarkers(){
   el.addEventListener('focus',()=>markerFocus(m,true));el.addEventListener('blur',()=>markerFocus(m,false));
  }
  }
- $('locationSearch').oninput=e=>{searchText=e.target.value.trim();$('searchClear').hidden=!searchText;if(searchText&&activeFilter!=='Все'){activeFilter='Все';renderFilters()}renderCards()};$('searchClear').onclick=()=>{$('locationSearch').value='';searchText='';$('searchClear').hidden=true;renderCards();$('locationSearch').focus()};
- $('searchForm').onsubmit=e=>{e.preventDefault();const p=searchText&&[...allowedPoints].map(pointById).filter(Boolean).sort((a,b)=>Number(norm(b.name).includes(norm(searchText)))-Number(norm(a.name).includes(norm(searchText))))[0];if(p){showFromList(p)}$('mapZone').scrollIntoView({behavior:stillAir?'instant':'smooth',block:'start'})};
+ $('locationSearch').onfocus=()=>{if(!$('routePanel').hidden)panel(false)};
+ $('locationSearch').oninput=e=>{if(!$('routePanel').hidden)panel(false);searchText=e.target.value.trim();$('searchClear').hidden=!searchText;if(searchText&&activeFilter!=='Все'){activeFilter='Все';renderFilters()}renderCards()};$('searchClear').onclick=()=>{if(!$('routePanel').hidden)panel(false);activeFilter='Все';renderFilters();$('locationSearch').value='';searchText='';$('searchClear').hidden=true;renderCards();$('locationSearch').focus()};
+ $('searchForm').onsubmit=e=>{e.preventDefault();const p=searchText&&[...allowedPoints].filter(id=>inFilter(cById(id))).map(pointById).filter(Boolean).sort((a,b)=>Number(norm(b.name).includes(norm(searchText)))-Number(norm(a.name).includes(norm(searchText))))[0];if(p){showFromList(p)}$('mapZone').scrollIntoView({behavior:stillAir?'instant':'smooth',block:'start'})};
  $('expandCards').onclick=()=>{const el=$('points'),on=el.classList.toggle('is-expanded');$('expandCards').textContent=on?'Свернуть':'Все карточки';$('expandCards').setAttribute('aria-expanded',String(on));$('cardArrows').hidden=on;updateCardArrows()};
  $('cardsPrev').onclick=()=>$('points').scrollBy({left:-Math.max(240,$('points').clientWidth*.8),behavior:'smooth'});$('cardsNext').onclick=()=>$('points').scrollBy({left:Math.max(240,$('points').clientWidth*.8),behavior:'smooth'});$('points').addEventListener('scroll',updateCardArrows,{passive:true});new ResizeObserver(updateCardArrows).observe($('points'));
  $('cardRouteToggle').onclick=()=>{if(selected){hoverCardId=null;clearTimeout(cardHoverTimer);$('card').classList.remove('is-preview');routeToggle(selected)}};if(publishedRoute)routeIds=[...new Set((incoming.get('utm_content')||'').split(',').filter(id=>pointById(id)&&Object.hasOwn(cardData,id)))];renderFilters();renderCards();
@@ -733,7 +738,7 @@ function renderLabels(){
  // Project every location on every camera frame. Only its local separation offset
  // is eased; the projection itself is never delayed or reattached to a rail.
  for(const m of markers.values()){
-  const id=m.p.id,enabled=allowedPoints.has(id)||routeIds.includes(id)||id===selected||(stopParent[id]&&[selected,hikeId].includes(stopParent[id]));
+  const id=m.p.id,enabled=(!searchText&&activeFilter==='Все')||allowedPoints.has(id)||id===selected||(stopParent[id]&&[selected,hikeId].includes(stopParent[id]));
   const limit=cById(id).detailAt;
   
   if(limit){
