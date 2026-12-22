@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 260" role="img" aria-label="Катер 11,2 м">
+ <defs>
+ <linearGradient id="h" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#e2edf8"/><stop offset="1" stop-color="#b3cfe5"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#426898"/><stop offset="1" stop-color="#163660"/></linearGradient>
+ <linearGradient id="w" x2="0" y2="1"><stop stop-color="#496995"/><stop offset="1" stop-color="#13294e"/></linearGradient><style>.w{fill:url(#w)}</style>
+ </defs>
+ <g stroke="#b1c1d5" fill="none" stroke-width="1.2"><path d="M20 225H590M28 232V250M402.08 232V250M28 243H402.08"/></g>
+ <g transform="translate(28 21.737142857142857) scale(0.9542857142857143)" stroke="#162f54" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none">
+<path d="M8 203H46V213H0V208Z M25 203L33 155H133V99H234L294 153L392 156L362 207Z" fill="white"/>
+<path d="M37 159L44 106H133L132 157 M44 106H35L73 99H235L248 106H46" fill="#dae9f7"/>
+<path class="w" d="M144 112H180V151H142Z M186 112H226L233 151H185Z M233 112H240L280 151H240Z"/>
+<path d="M26 159H140L121 175H28Z M128 107L159 60L169 63L168 83H237L250 97L239 102Z" fill="#d8e7f1"/>
+<path class="w" d="M216 82L212 66L233 65L247 87Z M132 48H236L241 53H129Z"/>
+<path d="M157 99L144 51M165 82L179 53M208 83V52M114 98L116 58L145 58M100 158L112 107M66 157V108M169 60L153 10M174 60L178 32M154 42H172" fill="none"/>
+<path d="M17 156L108 156Q187 168 270 159L403 140L390 158L374 178Q368 202 338 213L16 212Z" fill="url(#h)"/>
+<path d="M18 183Q253 194 378 166L368 181Q202 207 17 190Z" fill="#365f91" stroke="none"/>
+<path d="M17 161Q213 176 401 145" fill="none"/>
+<path d="M277 134L400 118m0 8L277 142"/><path d="M277.0 134.0l-2 23"/><path d="M301.6 130.8l-2 23"/><path d="M326.2 127.6l-2 23"/><path d="M350.8 124.4l-2 23"/><path d="M375.4 121.2l-2 23"/><path d="M400.0 118.0l-2 23"/><rect x="160" y="170" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="205" y="169" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="250" y="168" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="295" y="167" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/></g>
+ <g stroke="#0c0c92" stroke-width="2.6"><path d="M25 247l6 -8M399.08 247l6 -8"/></g></svg>

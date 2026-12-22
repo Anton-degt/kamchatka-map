@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 260" role="img" aria-label="Каютная яхта 11,8 м">
+ <defs>
+ <linearGradient id="h" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#e2edf8"/><stop offset="1" stop-color="#b3cfe5"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#426898"/><stop offset="1" stop-color="#163660"/></linearGradient>
+ <linearGradient id="w" x2="0" y2="1"><stop stop-color="#496995"/><stop offset="1" stop-color="#13294e"/></linearGradient><style>.w{fill:url(#w)}</style>
+ </defs>
+ <g stroke="#b1c1d5" fill="none" stroke-width="1.2"><path d="M20 225H590M28 232V250M422.12 232V250M28 243H422.12"/></g>
+ <g transform="translate(28 20.748029197080285) scale(0.9589294403892944)" stroke="#162f54" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none">
+<path d="M0 209H57V217H0Z M24 210L33 104H253L292 143L397 148V201Z" fill="white"/>
+<path d="M28 167L31 127H148L164 167Z" fill="#254e7b"/>
+<path d="M29 106H155L159 137H27Z" fill="#a3c0db"/>
+<path d="M60 105V138M107 105V138 M19 104H158V108H27Z"/>
+<path d="M96 100L105 64L228 64L247 100L270 117H151L148 100Z" fill="#fff"/>
+<path class="w" d="M105 70H139L144 96H101Z M147 70H183L190 96H152Z M190 70H225L237 96H197Z M96 65L112 59H228L236 65Z M161 125H192V156H164Z M200 125H243V153H200Z M249 125H257L283 150H249Z"/>
+<path d="M23 163L163 163L403 142L397 155Q379 164 369 195Q366 204 348 213H23Z" fill="url(#b)"/>
+<path d="M34 169L391 149M193 184L233 182M193 189L233 187M193 194L233 192" fill="none" stroke="#c9e4fa"/>
+<path d="M391 157L411 151L410 164L372 181M0 208L23 151H39L18 212M8 198H21M11 187H26M15 175H30M20 164H35" fill="none"/>
+<g transform="translate(132 60)" stroke-width="1.45"><path d="M-12 0L-3 -33H3L9 0Z" fill="white"/><path d="M0 -33L-4 -57M-14 -26H12M-21 -9L-38 -43M15 0L8 -42" fill="none"/><rect x="-11" y="-9" width="30" height="7" rx="2" fill="#d8e8f7"/><circle cx="-4" cy="-57" r="2.6"/></g><path d="M290 131L400 120m0 8L290 139"/><path d="M290.0 131.0l-2 23"/><path d="M317.5 128.2l-2 23"/><path d="M345.0 125.5l-2 23"/><path d="M372.5 122.8l-2 23"/><path d="M400.0 120.0l-2 23"/><rect x="57" y="174" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="88" y="173" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="119" y="172" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/></g>
+ <g stroke="#0c0c92" stroke-width="2.6"><path d="M25 247l6 -8M419.12 247l6 -8"/></g></svg>

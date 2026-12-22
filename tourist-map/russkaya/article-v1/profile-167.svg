@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 260" role="img" aria-label="Моторная яхта 16,7 м">
+ <defs>
+ <linearGradient id="h" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#e2edf8"/><stop offset="1" stop-color="#b3cfe5"/></linearGradient>
+ <linearGradient id="b" x2="0" y2="1"><stop stop-color="#426898"/><stop offset="1" stop-color="#163660"/></linearGradient>
+ <linearGradient id="w" x2="0" y2="1"><stop stop-color="#496995"/><stop offset="1" stop-color="#13294e"/></linearGradient><style>.w{fill:url(#w)}</style>
+ </defs>
+ <g stroke="#b1c1d5" fill="none" stroke-width="1.2"><path d="M20 225H590M28 232V250M585.78 232V250M28 243H585.78"/></g>
+ <g transform="translate(28 12.083978494623665) scale(0.9996057347670251)" stroke="#162f54" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none">
+<path d="M0 208H58V217H0Z M25 183L52 137L86 129L118 85L235 88L286 117L412 148L470 145V179Z" fill="white"/>
+<path d="M76 146L112 101Q168 87 240 100L284 117Z" fill="#dcebf5"/>
+<path class="w" d="M101 133L130 104H169L155 131Z M180 103L236 104L266 116L165 131Z M253 104L300 109L342 126L292 120Z"/>
+<path d="M92 122L114 69L216 67L258 92L285 100L240 98L211 79L121 82L107 119Z" fill="#d8ebf7"/>
+<path d="M114 70L133 48Q197 41 234 51L259 76L242 81L216 70Z" fill="#ecf4f8"/>
+<path d="M124 69L143 49M175 67L177 48M222 69L213 49M121 50H240M85 137L46 84L138 77M49 84L36 146M147 46L150 15M163 46L159 6" fill="none"/>
+<path class="w" d="M206 89H263L274 102L246 99Z M263 82L247 63L269 63L298 98Z"/>
+<path d="M19 160L102 153Q280 129 558 137L534 164Q510 182 503 197L469 213H19Z" fill="url(#h)"/>
+<path d="M20 163Q246 129 554 141M37 179Q336 146 528 159M64 189L103 186M64 193L103 190M64 197L103 194" stroke="#426783" fill="none"/>
+<path d="M15 204Q316 207 491 200L469 213H15Z" fill="#1a3e6a"/>
+<path d="M47 164L7 183L4 209M340 120L526 115L552 138M299 115L413 111V126" fill="none"/>
+<path d="M330 110L548 115m0 8L330 118"/><path d="M330.0 110.0l-2 23"/><path d="M361.1 110.7l-2 23"/><path d="M392.3 111.4l-2 23"/><path d="M423.4 112.1l-2 23"/><path d="M454.6 112.9l-2 23"/><path d="M485.7 113.6l-2 23"/><path d="M516.9 114.3l-2 23"/><path d="M548.0 115.0l-2 23"/><rect x="186" y="163" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="217" y="162" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="288" y="157" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="337" y="156" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="386" y="155" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/><rect x="435" y="154" width="17" height="7" rx="3.5" fill="#233f67" stroke="#fff" stroke-width="1.2"/></g>
+ <g stroke="#0c0c92" stroke-width="2.6"><path d="M25 247l6 -8M582.78 247l6 -8"/></g></svg>
